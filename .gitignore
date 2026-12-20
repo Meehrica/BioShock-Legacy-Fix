@@ -1,0 +1,8 @@
+*
+!.gitignore
+!README.md
+!preview.png
+!*.cs
+!checks.txt
+!build.cmd
+!pack.py
