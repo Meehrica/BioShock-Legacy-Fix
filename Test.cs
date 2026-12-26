@@ -27,7 +27,11 @@ class Test {
   string text=Path.Combine(pc,"Localizedint.lbf");File.AppendAllText(text,"x");Reject(apply);File.Copy(@"base\Localizedint.lbf",text,true);
   using(File.Open(text,FileMode.Open,FileAccess.Read,FileShare.Read))Reject(()=>run(true,false,0,false));
   Check(!Patch.Installed(root));
-  Console.WriteLine("full");apply();Reject(apply);Check(File.ReadAllText(ini).Contains("HorizontalFOV=116"));
+  Console.WriteLine("full");apply();Reject(apply);
+  string shop=Path.Combine(pc,"FlashMovies/craftingStation.swf");
+  var before=File.ReadAllBytes("base/FlashMovies/craftingStation.swf");var after=File.ReadAllBytes(shop);
+  Check(before[8480075]==112 && after[8480075]==57 && !File.Exists(shop+".gsc"));
+  after[8480075]=before[8480075];Check(System.Linq.Enumerable.SequenceEqual(before,after));Check(File.ReadAllText(ini).Contains("HorizontalFOV=116"));
   undo();Check(Patch.Hash(ini)==h);
   foreach(var line in File.ReadAllLines("checks.txt")){var r=line.Split('|');Check(Patch.Hash(Path.Combine(pc,r[1]))==r[2]);}
   run(false,false,98,false);Check(File.ReadAllText(ini).Contains("HorizontalFOV=134"));undo();

@@ -52,7 +52,7 @@ public class Window : Form {
   FormBorderStyle=FormBorderStyle.FixedDialog;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
   var title=Place(new Label(),"BIOSHOCK",26,15,365,48);
   title.Font=new Font("Georgia",24,FontStyle.Bold);title.ForeColor=gold;
-  Place(new Label(),"LEGACY EDITION     /     2.1.0  BETA",420,30,270,30).ForeColor=gold;
+  Place(new Label(),"LEGACY EDITION     /     2.1.1  BETA",420,30,270,30).ForeColor=gold;
   Place(new Label(),"Папка игры в Steam",30,79,620,25);
   Place(folder,FindGame(),30,109,532,32);
   ButtonAt(new Button(),"Обзор…",573,103,107).Click+=delegate{
